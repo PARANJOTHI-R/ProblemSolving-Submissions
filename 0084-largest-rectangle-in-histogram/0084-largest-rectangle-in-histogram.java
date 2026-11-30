@@ -1,32 +1,40 @@
 class Solution {
-    public int largestRectangleArea(int[] arr) {
-        int []nse=new int[arr.length];
-        int []pse=new int[arr.length];
-        Stack <Integer>  st=new Stack<>();
+    public int[]nse(int[]arr){
+        int n=arr.length;
+        int[] ret= new int[n];
+        Stack<Integer> st = new Stack<>();
+
+        Arrays.fill(ret,n); // FILL THE ARRAY WITH ARRAY LENGHT (AS IF NO NSE FOUND HISTOGRAM CAN EXTEND TO END OF THE ARRAY)
+
         for(int i=arr.length-1;i>=0;i--){
-            nse[i]=arr.length;
-            while(!st.isEmpty() && arr[i]<=arr[st.peek()]){
-                st.pop();
-            }
-            if(!st.isEmpty()) nse[i]=st.peek();
+            while(!st.isEmpty() && arr[st.peek()]>=arr[i]) st.pop();
+            if(!st.isEmpty()) ret[i]=st.peek();
             st.push(i);
         }
-        st.clear();
-        for(int i=0;i<arr.length;i++){
-            pse[i]=-1;
-            while(!st.isEmpty() && arr[i]<=arr[st.peek()]){
-                st.pop();
-            }
-            if(!st.isEmpty()) pse[i]=st.peek();
+        return ret;
+    }
+    public int[]pse(int[]arr){
+        int n=arr.length;
+        int[] ret= new int[n];
+        Stack<Integer> st = new Stack<>();
+        Arrays.fill(ret,-1); // FILL THE ARRAY WITH ARRAY -1
+        for(int i=0;i<n;i++){
+            while(!st.isEmpty() && arr[st.peek()]>=arr[i]) st.pop();
+            if(!st.isEmpty()) ret[i]=st.peek();
             st.push(i);
         }
-        int maxArea=0;
+        return ret;
+    }
+    public int largestRectangleArea(int[] arr) {
+        int[]nse=nse(arr);
+        int[]pse=pse(arr);
+        int maxi=Integer.MIN_VALUE;
         for(int i=0;i<arr.length;i++){
-            int width=nse[i]-pse[i]-1;
             int height=arr[i];
+            int width=nse[i]-pse[i]-1;
             int area=width*height;
-            maxArea=Math.max(area,maxArea);
+            maxi=Math.max(maxi,area);
         }
-        return maxArea;
+        return maxi;
     }
 }
