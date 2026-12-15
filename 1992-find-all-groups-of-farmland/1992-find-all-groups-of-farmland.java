@@ -1,25 +1,28 @@
 class Solution {
     public int[][] findFarmland(int[][] land) {
-        int m = land.length;
-        int n = land[0].length;
-        List<int[]> ans = new ArrayList<>();
-        for (int r = 0; r < m; r++) {
-            for (int c = 0; c < n; c++) {
-                if (land[r][c] == 1 &&
-                    (r == 0 || land[r - 1][c] == 0) &&
-                    (c == 0 || land[r][c - 1] == 0)) {
-                    int bottom = r;
-                    int right = c;
-                    while (bottom + 1 < m && land[bottom + 1][c] == 1) {
-                        bottom++;
-                    }
-                    while (right + 1 < n && land[r][right + 1] == 1) {
-                        right++;
-                    }
-                    ans.add(new int[]{r, c, bottom, right});
+        int m=land.length;
+        int n=land[0].length;
+        List<int[]> list= new ArrayList<>();
+        for(int i=0;i<m;i++){
+            for(int j=0;j<n;j++){
+                if(land[i][j]==1 && (i==0||land[i-1][j]==0) && (j==0 ||land[i][j-1]==0)){
+                    int bottom=i;
+                    int right=j;
+                    while(bottom+1<m && land[bottom+1][j]==1)bottom++;
+                    while(right+1<n&&land[i][right+1]==1)right++;
+                    list.add(new int[]{i,j,bottom,right});
                 }
             }
         }
-        return ans.toArray(new int[ans.size()][]);
+        int[][]ret=new int[list.size()][];
+        for(int i=0;i<list.size();i++){
+            int size=list.get(i).length;
+            ret[i]=new int[size];
+            for(int j=0;j<size;j++){
+                ret[i][j]=list.get(i)[j];
+            }
+        }
+        return ret;
+        
     }
 }
