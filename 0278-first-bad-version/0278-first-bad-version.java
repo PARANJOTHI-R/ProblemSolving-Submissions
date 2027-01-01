@@ -12,6 +12,6 @@ public class Solution extends VersionControl {
             }else if(val) high=mid;
         }
 
-        return high;
+        return low;
     }
 }
